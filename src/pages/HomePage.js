@@ -434,10 +434,6 @@ const HomePage = ({ products, categories = [], setSearchQuery, toggleCart, cartI
               grid-template-columns: repeat(2, 1fr);
               gap: 12px;
             }
-
-            .hero {
-              margin-top: 110px;
-            }
           }
 
           .featured-image {

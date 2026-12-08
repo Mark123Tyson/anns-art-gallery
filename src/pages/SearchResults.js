@@ -62,9 +62,6 @@ const SearchResults = ({ searchQuery, products, categories, toggleCart, cartItem
             grid-template-columns: repeat(2, 1fr); /* 2 products per row */
             gap: 10px;
           }
-          .search-results-section {
-            padding-top:100px;
-          }
         }
 
         @media (min-width: 481px) and (max-width: 768px) {

@@ -193,10 +193,6 @@ const SinglePost = ({ products, toggleCart, cartItems }) => {
             }
 
 
-            @media (max-width: 480px){
-              .single-post {margin-top:110px;}
-              
-              }
 
             /* Medium devices (tablets, 768px and up) */
             @media (max-width: 768px) {

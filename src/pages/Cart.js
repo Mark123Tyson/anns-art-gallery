@@ -311,7 +311,6 @@ const Cart = ({ cartItems, updateQuantity, removeFromCart, clearCart }) => {
           @media (max-width: 480px) {
             .cart-page {
               width: 95%;
-              margin-top: 140px;
             }
 
             .cart-item {

@@ -92,7 +92,6 @@ const Products = ({ products, toggleCart, cartItems }) => {
               grid-template-columns: repeat(2, 1fr); /* 2 cards per row for small phones */
               gap: 10px;
             }
-              .products-section{ margin-top:110px;}
           }
 
           @media (min-width: 481px) and (max-width: 768px) {

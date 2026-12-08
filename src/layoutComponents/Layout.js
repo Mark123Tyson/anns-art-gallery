@@ -49,46 +49,10 @@ const Layout = ({ children, setSearchQuery, cartItems, categories }) => {
             padding: 0;
           }
 
-          /* 481px to 768px (Tablets and larger mobile devices) */
-          @media (min-width: 481px) and (max-width: 768px) {
-            .layout-section {
-              padding-top: 60px; /* Adjust padding to match the header's height */
-            }
-            
-              
-          }
-
-          /* 769px to 1024px (Tablets and smaller desktops) */
-          @media (min-width: 769px) and (max-width: 1024px) {
-            .layout-container {
-              padding-top: 70px; /* Adjust padding to match the header's height */
-            }
-            .large-screen-header {
-              padding: 15px;
-            }
-            
-          }
-
-          /* 1025px to 1200px (Desktops and larger tablets) */
-          @media (min-width: 1025px) and (max-width: 1200px) {
-            .layout-container {
-              padding-top: 50px; /* Adjust padding to match the header's height */
-            }
-            .large-screen-header {
-              padding: 20px;
-            }
-            
-          }
-
-          /* 1201px and up (Large desktops) */
-          @media (min-width: 1201px) {
-            .layout-container {
-              padding-top: 50px; /* Adjust padding to match the header's height */
-            }
-            .large-screen-header {
-              padding: 30px;
-            }
-            
+          /* Leave room for the fixed header (its height is set in index.css) */
+          .layout-container {
+            padding-top: calc(var(--af-header-h) + var(--af-search-row-h, 0px));
+            transition: padding-top 0.2s ease;
           }
         `}
       </style>

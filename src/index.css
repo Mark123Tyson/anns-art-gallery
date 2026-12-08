@@ -13,6 +13,13 @@
   --af-shadow: 0 8px 24px rgba(42, 37, 34, 0.08);
   --af-font-heading: 'Playfair Display', Georgia, serif;
   --af-font-body: 'Inter', 'Segoe UI', Roboto, sans-serif;
+  --af-header-h: 72px;
+}
+
+@media (max-width: 900px) {
+  :root {
+    --af-header-h: 60px;
+  }
 }
 
 html {
