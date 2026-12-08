@@ -1,26 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import Card from './Card';
 
-const SearchResults = ({ searchQuery, products, categories }) => {
-  const [favoritedProducts, setFavoritedProducts] = useState([]);
-
-  useEffect(() => {
-    const savedFavorites = JSON.parse(localStorage.getItem('favorites')) || [];
-    setFavoritedProducts(savedFavorites);
-  }, []);
-
-  const toggleFavorite = (product) => {
-    let updatedFavorites;
-    if (favoritedProducts.some(fav => fav.id === product.id)) {
-      updatedFavorites = favoritedProducts.filter(fav => fav.id !== product.id);
-    } else {
-      updatedFavorites = [...favoritedProducts, product];
-    }
-
-    setFavoritedProducts(updatedFavorites);
-    localStorage.setItem('favorites', JSON.stringify(updatedFavorites));
-  };
-
+const SearchResults = ({ searchQuery, products, categories, toggleCart, cartItems }) => {
   const isPriceQuery = !isNaN(parseFloat(searchQuery)) && isFinite(searchQuery);
 
   const filteredProducts = products.filter((product) => {
@@ -51,8 +32,9 @@ const SearchResults = ({ searchQuery, products, categories }) => {
               image={product.image}
               title={product.title}
               price={product.price}
-              toggleFavorite={toggleFavorite}
-              isFavorited={favoritedProducts.some(p => p.id === product.id)}
+              isAvailable={product.isAvailable}
+              toggleCart={toggleCart}
+              isInCart={cartItems.some(p => p.id === product.id)}
             />
           ))}
         </div>

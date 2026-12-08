@@ -3,7 +3,7 @@ import Card from './Card';
 import { useParams } from 'react-router-dom';
 import { useNavigate } from 'react-router-dom';
 
-const SinglePost = ({ products, toggleFavorite, favoritedProducts, isAvailable }) => {
+const SinglePost = ({ products, toggleCart, cartItems }) => {
   const { id } = useParams();
   const navigate = useNavigate();
 
@@ -12,6 +12,7 @@ const SinglePost = ({ products, toggleFavorite, favoritedProducts, isAvailable }
   }
 
   const product = products.find((item) => item.id === parseInt(id));
+  const inCart = product ? cartItems.some((item) => item.id === product.id) : false;
   const similarProducts = product
     ? products.filter(item => item.category === product.category && item.id !== product.id)
     : [];
@@ -36,6 +37,59 @@ const SinglePost = ({ products, toggleFavorite, favoritedProducts, isAvailable }
       <div className="single-post">
         <style>
           {`
+            .category-label {
+              text-transform: uppercase;
+              letter-spacing: 2px;
+              font-size: 0.85rem;
+              opacity: 0.7;
+              margin-top: -8px;
+            }
+
+            .cart-actions {
+              display: flex;
+              flex-wrap: wrap;
+              justify-content: center;
+              gap: 12px;
+              margin: 10px 0 20px;
+            }
+
+            .add-to-cart-btn,
+            .view-cart-btn {
+              display: inline-flex;
+              align-items: center;
+              gap: 8px;
+              padding: 12px 24px;
+              border-radius: 999px;
+              font-weight: 600;
+              border: none;
+              cursor: pointer;
+              transition: transform 0.2s ease, box-shadow 0.2s ease;
+            }
+
+            .add-to-cart-btn {
+              background-color: #198754;
+              color: #fff;
+              box-shadow: 0 6px 16px rgba(25, 135, 84, 0.35);
+            }
+
+            .add-to-cart-btn.in-cart {
+              background-color: #fff;
+              color: #198754;
+              border: 2px solid #198754;
+              box-shadow: none;
+            }
+
+            .view-cart-btn {
+              background-color: #0d6efd;
+              color: #fff;
+              box-shadow: 0 6px 16px rgba(13, 110, 253, 0.3);
+            }
+
+            .add-to-cart-btn:hover,
+            .view-cart-btn:hover {
+              transform: translateY(-2px);
+            }
+
             .single-post {
               max-width: 800px;
               margin: 20px auto;
@@ -201,11 +255,27 @@ const SinglePost = ({ products, toggleFavorite, favoritedProducts, isAvailable }
         {product ? (
           <>
             <div className="singleItem">
-              <h1>{product.category}</h1>
+              <h1>{product.title}</h1>
+              <p className="category-label">{product.category}</p>
               <img src={product.image} alt={product.title} onClick={handleImageClick} /> {/* Added click handler */}
               <p className="description">{product.description}</p>
               <p>${product.price}</p>
-              <p className="availability">Availability: {isAvailable ? 'Available' : 'On Order'}</p>
+              <p className="availability">Availability: {product.isAvailable ? 'Available' : 'Made On Order'}</p>
+              <div className="cart-actions">
+                <button
+                  type="button"
+                  className={`add-to-cart-btn ${inCart ? 'in-cart' : ''}`}
+                  onClick={() => toggleCart(product)}
+                >
+                  <i className={`fas ${inCart ? 'fa-check' : 'fa-cart-plus'}`}></i>
+                  {inCart ? ' Added to cart (remove)' : ' Add to cart'}
+                </button>
+                {inCart && (
+                  <button type="button" className="view-cart-btn" onClick={() => navigate('/cart')}>
+                    View cart <i className="fas fa-arrow-right"></i>
+                  </button>
+                )}
+              </div>
             </div>
           </>
         ) : (
@@ -223,9 +293,11 @@ const SinglePost = ({ products, toggleFavorite, favoritedProducts, isAvailable }
                 id={similarProduct.id}
                 image={similarProduct.image}
                 title={similarProduct.title}
+                description={similarProduct.description}
                 price={similarProduct.price}
-                toggleFavorite={toggleFavorite}
-                isFavorited={favoritedProducts.some(p => p.id === product.id)}
+                isAvailable={similarProduct.isAvailable}
+                toggleCart={toggleCart}
+                isInCart={cartItems.some(p => p.id === similarProduct.id)}
               />
 
              

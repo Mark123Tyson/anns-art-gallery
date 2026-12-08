@@ -1,13 +1,16 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 
-const Card = ({ id, image, title, description, price, toggleFavorite, isFavorited, isAvailable }) => {
-  const handleFavoriteClick = (event) => {
+const Card = ({ id, image, title, description, price, toggleCart, isInCart, isAvailable }) => {
+  const navigate = useNavigate();
+
+  const handleCartClick = (event) => {
     event.stopPropagation();
-    toggleFavorite({ id, image, title, description, price });
+    toggleCart({ id, image, title, description, price, isAvailable });
   };
 
   return (
-    <div className='singleProduct' onClick={() => window.location.href = `/product/${id}`}>
+    <div className='singleProduct' onClick={() => navigate(`/product/${id}`)}>
       <style>
         {`
           .singleProduct {
@@ -28,9 +31,17 @@ const Card = ({ id, image, title, description, price, toggleFavorite, isFavorite
 
           .singleProduct:hover {
             border: white 2px solid;
-            transform: scale(1.03);
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
             cursor:pointer;
+          }
+
+          .general-image {
+            transition: transform 0.4s ease;
+          }
+
+          .singleProduct:hover .general-image {
+            transform: scale(1.04);
           }
 
           .general-image {
@@ -63,8 +74,22 @@ const Card = ({ id, image, title, description, price, toggleFavorite, isFavorite
 
           .heart:hover {
             background-color: white;
-            color: lightcoral;
-            border: 1px solid lightcoral;
+            color: #198754;
+            border: 1px solid #198754;
+          }
+
+          .cart-toggle {
+            border: none;
+            font-size: 16px;
+            color: #198754;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+          }
+
+          .cart-toggle.in-cart {
+            background-color: #198754;
+            color: #fff;
+            opacity: 1;
+            visibility: visible;
           }
 
           .price {
@@ -157,15 +182,21 @@ const Card = ({ id, image, title, description, price, toggleFavorite, isFavorite
         `}
       </style>
 
-      <img src={image} alt={title} className='general-image' />
+      <img src={image} alt={title} className='general-image' loading="lazy" decoding="async" />
       <div className="description">
         <p className="title">{title}</p>
         <p>{description}</p>
         <p className="availability">{isAvailable ? 'Available' : 'Made On Order'}</p>
       </div>
-      <span className="heart" onClick={handleFavoriteClick}>
-        {isFavorited ? '❤️' : '🤍'}
-      </span>
+      <button
+        type="button"
+        className={`heart cart-toggle ${isInCart ? 'in-cart' : ''}`}
+        onClick={handleCartClick}
+        title={isInCart ? 'Remove from cart' : 'Add to cart'}
+        aria-label={isInCart ? `Remove ${title} from cart` : `Add ${title} to cart`}
+      >
+        <i className={`fas ${isInCart ? 'fa-check' : 'fa-cart-plus'}`}></i>
+      </button>
       <span className="price">${price}</span>
     </div>
   );

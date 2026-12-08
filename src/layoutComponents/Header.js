@@ -1,12 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 
-const Header = ({ setSearchQuery, categories, favoritedProducts }) => {
+const Header = ({ setSearchQuery, categories, cartItems }) => {
   const [query, setQuery] = useState('');
   const [isHeaderVisible, setIsHeaderVisible] = useState(true);
   
-  // Ensure favoritedProducts is an array before calculating its length
-  const totalFavorites = Array.isArray(favoritedProducts) ? favoritedProducts.length : 0; 
+  // Total number of items in the cart (counting quantities)
+  const cartCount = Array.isArray(cartItems)
+    ? cartItems.reduce((sum, item) => sum + (item.quantity || 1), 0)
+    : 0;
 
   const navigate = useNavigate();
   const location = useLocation();
@@ -71,11 +73,11 @@ const Header = ({ setSearchQuery, categories, favoritedProducts }) => {
             </form>
           </div>
 
-          {/* Favorite Icon */}
+          {/* Cart Icon */}
           <div className="favorite-section hover">
-            <Link className="nav-link text-light fav" to="/favorites" title="Your Favorites">
-              <i className="fas fa-heart"></i>
-              <span>{totalFavorites}</span>
+            <Link className="nav-link text-light fav" to="/cart" title="Your Cart">
+              <i className="fas fa-shopping-cart"></i>
+              <span>{cartCount}</span>
             </Link>
           </div>
 
