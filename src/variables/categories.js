@@ -3,7 +3,7 @@ const categories = [
     {
       id: 1,
       title: "Beads Collection",
-      description: "Explore our latest arrivals and find the perfect items for you. Don't miss out on our exclusive deals!",
+      description: "Handmade bead bags, purses and accessories, each piece carefully crafted in vibrant colours.",
       images: [
         "/images/bead-bag-uganda-crane-hand-bag.jpg",
         "/images/bead-bag-showcase.jpg",
@@ -13,7 +13,7 @@ const categories = [
     {
       id: 2,
       title: "Tyre Tables & Seats",
-      description: "Don't miss our huge summer sale! Shop now and save big!",
+      description: "Old tyres given a new life as sturdy stools, tables and seats for your home or office.",
       images: [
         "/images/green-glass-stool.jpg",
         "/images/red-yellow-tyre-stool.jpg",
@@ -23,7 +23,7 @@ const categories = [
     {
       id: 3,
       title: "Door & Table Mats",
-      description: "Stay warm this winter with our cozy collection.",
+      description: "Colourful handmade door mats and table mat sets, including kitenge designs.",
       images: [
         "/images/door-mat.jpg",
         "/images/full-set-table-mats.jpg",
@@ -33,7 +33,7 @@ const categories = [
     {
       id: 4,
       title: "Jewellery",
-      description: "Stay warm this winter with our cozy collection.",
+      description: "Handcrafted necklaces, bracelets and earrings to complete any outfit.",
       images: [
         "/images/earings.jpg",
         "/images/necklace-bracelet-earing-beads.jpg",
@@ -43,7 +43,7 @@ const categories = [
     {
       id: 5,
       title: "Decors & Bottles",
-      description: "Stay warm this winter with our cozy collection.",
+      description: "Decorated bottles, mirrors and wall hangings that bring colour and character to any room.",
       images: [
         "/images/decors.jpg",
         "/images/2bottle-decors.jpg",
@@ -53,7 +53,7 @@ const categories = [
     {
       id: 6,
       title: "Revamped Shoes & Books",
-      description: "Stay warm this winter with our cozy collection.",
+      description: "Old shoes and books revamped into unique, one-of-a-kind pieces.",
       images: [
         "/images/revamped-black-shoes.jpg",
         "/images/revamped-book-bible.jpg",
@@ -63,7 +63,7 @@ const categories = [
     {
       id: 7,
       title: "Workshop & Showcase",
-      description: "Stay warm this winter with our cozy collection.",
+      description: "A look inside the workshop, where every piece is designed and made by hand.",
       images: [
         "/images/gold-mirror-show.jpg",
        "/images/green-black-tyre-stool-cushion.jpg",
@@ -73,7 +73,7 @@ const categories = [
     {
       id: 8,
       title: "Art Pieces",
-      description: "Stay warm this winter with our cozy collection.",
+      description: "Handmade clay and art pieces that add a personal touch to your space.",
       images: [
         "/images/clay-art-pieces-pink-round.jpg"
       ]

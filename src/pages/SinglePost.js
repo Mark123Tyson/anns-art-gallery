@@ -3,7 +3,9 @@ import Card from './Card';
 import { useParams } from 'react-router-dom';
 import { useNavigate } from 'react-router-dom';
 
-const SinglePost = ({ products, toggleFavorite, favoritedProducts, isAvailable }) => {
+const WHATSAPP_NUMBER = '256775469680';
+
+const SinglePost = ({ products, toggleFavorite, favoritedProducts }) => {
   const { id } = useParams();
   const navigate = useNavigate();
 
@@ -36,6 +38,40 @@ const SinglePost = ({ products, toggleFavorite, favoritedProducts, isAvailable }
       <div className="single-post">
         <style>
           {`
+            .category-label {
+              text-transform: uppercase;
+              letter-spacing: 2px;
+              font-size: 0.85rem;
+              opacity: 0.7;
+              margin-top: -8px;
+            }
+
+            .whatsapp-order-btn {
+              display: inline-flex;
+              align-items: center;
+              gap: 8px;
+              margin: 10px 0 20px;
+              padding: 12px 24px;
+              border-radius: 999px;
+              background-color: #25D366;
+              color: #fff;
+              font-weight: 600;
+              text-decoration: none;
+              box-shadow: 0 6px 16px rgba(37, 211, 102, 0.35);
+              transition: transform 0.2s ease, box-shadow 0.2s ease;
+            }
+
+            .whatsapp-order-btn .fab.fa-whatsapp {
+              color: #fff;
+              font-size: 1.3rem;
+            }
+
+            .whatsapp-order-btn:hover {
+              color: #fff;
+              transform: translateY(-2px);
+              box-shadow: 0 10px 22px rgba(37, 211, 102, 0.45);
+            }
+
             .single-post {
               max-width: 800px;
               margin: 20px auto;
@@ -201,11 +237,20 @@ const SinglePost = ({ products, toggleFavorite, favoritedProducts, isAvailable }
         {product ? (
           <>
             <div className="singleItem">
-              <h1>{product.category}</h1>
+              <h1>{product.title}</h1>
+              <p className="category-label">{product.category}</p>
               <img src={product.image} alt={product.title} onClick={handleImageClick} /> {/* Added click handler */}
               <p className="description">{product.description}</p>
               <p>${product.price}</p>
-              <p className="availability">Availability: {isAvailable ? 'Available' : 'On Order'}</p>
+              <p className="availability">Availability: {product.isAvailable ? 'Available' : 'Made On Order'}</p>
+              <a
+                className="whatsapp-order-btn"
+                href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hello Anne, I'm interested in "${product.title}" (item #${product.id}) from your website. Is it available?`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <i className="fab fa-whatsapp"></i> Order on WhatsApp
+              </a>
             </div>
           </>
         ) : (
@@ -223,9 +268,11 @@ const SinglePost = ({ products, toggleFavorite, favoritedProducts, isAvailable }
                 id={similarProduct.id}
                 image={similarProduct.image}
                 title={similarProduct.title}
+                description={similarProduct.description}
                 price={similarProduct.price}
+                isAvailable={similarProduct.isAvailable}
                 toggleFavorite={toggleFavorite}
-                isFavorited={favoritedProducts.some(p => p.id === product.id)}
+                isFavorited={favoritedProducts.some(p => p.id === similarProduct.id)}
               />
 
              

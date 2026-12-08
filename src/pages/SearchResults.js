@@ -51,6 +51,7 @@ const SearchResults = ({ searchQuery, products, categories }) => {
               image={product.image}
               title={product.title}
               price={product.price}
+              isAvailable={product.isAvailable}
               toggleFavorite={toggleFavorite}
               isFavorited={favoritedProducts.some(p => p.id === product.id)}
             />
