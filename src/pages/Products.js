@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import Card from './Card';
 import { useNavigate } from 'react-router-dom'; 
 
-const Products = ({ products, toggleFavorite, favoritedProducts }) => {
+const Products = ({ products, toggleCart, cartItems }) => {
   const [displayedProductsCount, setDisplayedProductsCount] = useState(32); 
   const navigate = useNavigate(); 
 
@@ -29,8 +29,8 @@ const Products = ({ products, toggleFavorite, favoritedProducts }) => {
             title={product.title}
             price={product.price}
             isAvailable={product.isAvailable}
-            toggleFavorite={toggleFavorite}  
-            isFavorited={favoritedProducts.some(p => p.id === product.id)} 
+            toggleCart={toggleCart}  
+            isInCart={cartItems.some(p => p.id === product.id)} 
           />
         ))}
       </div>

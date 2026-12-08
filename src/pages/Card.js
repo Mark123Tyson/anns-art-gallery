@@ -1,12 +1,12 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 
-const Card = ({ id, image, title, description, price, toggleFavorite, isFavorited, isAvailable }) => {
+const Card = ({ id, image, title, description, price, toggleCart, isInCart, isAvailable }) => {
   const navigate = useNavigate();
 
-  const handleFavoriteClick = (event) => {
+  const handleCartClick = (event) => {
     event.stopPropagation();
-    toggleFavorite({ id, image, title, description, price, isAvailable });
+    toggleCart({ id, image, title, description, price, isAvailable });
   };
 
   return (
@@ -74,8 +74,22 @@ const Card = ({ id, image, title, description, price, toggleFavorite, isFavorite
 
           .heart:hover {
             background-color: white;
-            color: lightcoral;
-            border: 1px solid lightcoral;
+            color: #198754;
+            border: 1px solid #198754;
+          }
+
+          .cart-toggle {
+            border: none;
+            font-size: 16px;
+            color: #198754;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+          }
+
+          .cart-toggle.in-cart {
+            background-color: #198754;
+            color: #fff;
+            opacity: 1;
+            visibility: visible;
           }
 
           .price {
@@ -174,9 +188,15 @@ const Card = ({ id, image, title, description, price, toggleFavorite, isFavorite
         <p>{description}</p>
         <p className="availability">{isAvailable ? 'Available' : 'Made On Order'}</p>
       </div>
-      <span className="heart" onClick={handleFavoriteClick}>
-        {isFavorited ? '❤️' : '🤍'}
-      </span>
+      <button
+        type="button"
+        className={`heart cart-toggle ${isInCart ? 'in-cart' : ''}`}
+        onClick={handleCartClick}
+        title={isInCart ? 'Remove from cart' : 'Add to cart'}
+        aria-label={isInCart ? `Remove ${title} from cart` : `Add ${title} to cart`}
+      >
+        <i className={`fas ${isInCart ? 'fa-check' : 'fa-cart-plus'}`}></i>
+      </button>
       <span className="price">${price}</span>
     </div>
   );

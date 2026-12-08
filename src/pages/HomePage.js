@@ -4,7 +4,7 @@ import { useLocation } from 'react-router-dom';
 import Contacts from './Contacts';
 import About from './About';
 
-const HomePage = ({ products, toggleFavorite, favoritedProducts }) => {
+const HomePage = ({ products, toggleCart, cartItems }) => {
   const location = useLocation();
   const imageContainerRef = useRef(null);
   const scrollSpeed = 1.3; // Adjust this for speed of scrolling
@@ -65,8 +65,8 @@ const HomePage = ({ products, toggleFavorite, favoritedProducts }) => {
             title={product.title}
             price={product.price}
             isAvailable={product.isAvailable}
-            toggleFavorite={toggleFavorite}
-            isFavorited={favoritedProducts.some(p => p.id === product.id)}
+            toggleCart={toggleCart}
+            isInCart={cartItems.some(p => p.id === product.id)}
           />
         ))}
       </div>
