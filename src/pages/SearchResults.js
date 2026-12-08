@@ -44,7 +44,7 @@ const SearchResults = ({ searchQuery, products, categories, toggleCart, cartItem
         .search-results {
           text-align: center;
           padding: 5px 10px;
-          background-color: rgb(200, 200, 200);
+          background-color: var(--af-sand);
           margin:20px 30px 40px 30px;
           border-radius: 25px;
           font-size: 30px;

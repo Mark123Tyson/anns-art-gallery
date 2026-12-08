@@ -11,8 +11,7 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import '@fortawesome/fontawesome-free/css/all.min.css';
 import './App.css';
 import Layout from './layoutComponents/Layout';
-import initialProducts from './variables/products';
-import categories from './variables/categories';
+import { loadCatalog, usesRemoteCatalog, bundledCatalog } from './services/catalogService';
 
 const CART_STORAGE_KEY = 'cart';
 
@@ -28,7 +27,25 @@ const loadCart = () => {
 function App() {
   const [cartItems, setCartItems] = useState(loadCart);
   const [searchQuery, setSearchQuery] = useState('');
-  const [products] = useState(initialProducts);
+  // With the bundled list the shop is ready at once; with a server it loads first
+  const [products, setProducts] = useState(usesRemoteCatalog ? [] : bundledCatalog.products);
+  const [categories, setCategories] = useState(usesRemoteCatalog ? [] : bundledCatalog.categories);
+  const [isLoading, setIsLoading] = useState(usesRemoteCatalog);
+
+  useEffect(() => {
+    if (!usesRemoteCatalog) return undefined;
+    const controller = new AbortController();
+    loadCatalog({ signal: controller.signal })
+      .then((catalog) => {
+        setProducts(catalog.products);
+        setCategories(catalog.categories);
+        setIsLoading(false);
+      })
+      .catch(() => {
+        // Only happens when the page is closed mid-load
+      });
+    return () => controller.abort();
+  }, []);
 
   // Save the cart whenever it changes
   useEffect(() => {
@@ -79,10 +96,17 @@ function App() {
       <Router>
         <Layout
           products={products}
+          categories={categories}
           cartItems={cartItems}
           searchQuery={searchQuery}
           setSearchQuery={setSearchQuery}
         >
+          {isLoading ? (
+            <div className="catalog-loading" role="status">
+              <div className="spinner-border" aria-hidden="true"></div>
+              <p>Loading products…</p>
+            </div>
+          ) : (
           <Routes>
             <Route
               path="/"
@@ -90,6 +114,7 @@ function App() {
                 <HomePage
                   products={products}
                   categories={categories}
+                  setSearchQuery={setSearchQuery}
                   toggleCart={toggleCart}
                   cartItems={cartItems}
                 />
@@ -113,6 +138,7 @@ function App() {
             <Route path="/contacts" element={<Contacts />} />
             <Route path="/about" element={<About />} />
           </Routes>
+          )}
         </Layout>
       </Router>
     </div>

@@ -53,7 +53,7 @@ const Products = ({ products, toggleCart, cartItems }) => {
           h1 { 
             text-align: center;
             padding: 5px 10px;
-            background-color: rgb(200, 200, 200);
+            background-color: var(--af-sand);
             margin-bottom: 30px;
             border-radius: 25px;
           }
@@ -76,7 +76,7 @@ const Products = ({ products, toggleCart, cartItems }) => {
 
           .load-more-btn {
             padding: 10px 20px;
-            background-color: #007bff;
+            background-color: var(--af-terracotta);
             color: white;
             border: none;
             border-radius: 5px;
@@ -84,7 +84,7 @@ const Products = ({ products, toggleCart, cartItems }) => {
           }
 
           .load-more-btn:hover {
-            background-color: #0056b3; /* Darker shade on hover */
+            background-color: var(--af-terracotta-dark); /* Darker shade on hover */
           }
 /* Media Queries */
           @media (max-width: 480px) {

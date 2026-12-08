@@ -67,22 +67,22 @@ const SinglePost = ({ products, toggleCart, cartItems }) => {
             }
 
             .add-to-cart-btn {
-              background-color: #198754;
+              background-color: var(--af-green);
               color: #fff;
-              box-shadow: 0 6px 16px rgba(25, 135, 84, 0.35);
+              box-shadow: 0 6px 16px rgba(47, 93, 80, 0.35);
             }
 
             .add-to-cart-btn.in-cart {
               background-color: #fff;
-              color: #198754;
-              border: 2px solid #198754;
+              color: var(--af-green);
+              border: 2px solid var(--af-green);
               box-shadow: none;
             }
 
             .view-cart-btn {
-              background-color: #0d6efd;
+              background-color: var(--af-terracotta);
               color: #fff;
-              box-shadow: 0 6px 16px rgba(13, 110, 253, 0.3);
+              box-shadow: 0 6px 16px rgba(180, 83, 42, 0.3);
             }
 
             .add-to-cart-btn:hover,
@@ -96,7 +96,7 @@ const SinglePost = ({ products, toggleCart, cartItems }) => {
               padding: 20px;
               border: 1px solid #ddd;
               border-radius: 8px;
-              background-color: rgb(220,240,255);
+              background-color: var(--af-card);
               text-align: center;
     
             }
@@ -123,7 +123,7 @@ const SinglePost = ({ products, toggleCart, cartItems }) => {
             .description {
               padding: 10px; /* Added padding */
               margin: 10px 0; /* Added margin for spacing */
-              background-color: #f0f8ff; /* Light background color */
+              background-color: var(--af-cream);
               border-radius: 5px; /* Rounded corners */
             }
 
@@ -133,7 +133,7 @@ const SinglePost = ({ products, toggleCart, cartItems }) => {
               
               border: 1px solid #ddd;
               border-radius: 18px;
-              background-color: whitesmoke;
+              background-color: var(--af-card);
             }
 
             h2 {
@@ -181,7 +181,7 @@ const SinglePost = ({ products, toggleCart, cartItems }) => {
             .load-more-btn {
               margin: 20px;
               padding: 10px 20px;
-              background-color: #007bff;
+              background-color: var(--af-terracotta);
               color: white;
               border: none;
               border-radius: 5px;
@@ -189,7 +189,7 @@ const SinglePost = ({ products, toggleCart, cartItems }) => {
             }
 
             .load-more-btn:hover {
-              background-color: #0056b3; /* Darker shade on hover */
+              background-color: var(--af-terracotta-dark); /* Darker shade on hover */
             }
 
 

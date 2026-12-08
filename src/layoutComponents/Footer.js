@@ -50,7 +50,7 @@ const Footer = () => {
         {`
           .footer {
             font-size: 20px;
-            background-color: #4f5258;
+            background-color: var(--af-green-dark);
             color: white;
             text-align: center;
             width: 100%;
@@ -61,7 +61,7 @@ const Footer = () => {
           }
 
           .footer a {
-            color: #61dafb;
+            color: var(--af-gold);
             text-decoration: none;
           }
 
@@ -71,6 +71,7 @@ const Footer = () => {
 
           h2.find {
             font-size: 35px;
+            color: var(--af-cream);
           }
 
           .socials {
@@ -97,7 +98,7 @@ const Footer = () => {
           .social-icons a:hover {
             border-radius: 40%;
             transform: scale(1.1);
-            background-color: whitesmoke;
+            background-color: var(--af-cream);
           }
 
           .fab.fa-whatsapp { color: #25D366; }

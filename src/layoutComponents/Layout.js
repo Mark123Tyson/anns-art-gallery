@@ -4,9 +4,8 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import '@fortawesome/fontawesome-free/css/all.min.css';
 import Header from './Header';
 import Footer from './Footer';
-import categories from '../variables/categories';
 
-const Layout = ({ children, setSearchQuery, cartItems }) => {
+const Layout = ({ children, setSearchQuery, cartItems, categories }) => {
   return (
     <section className="layout-section">
       {/* Large screen header */}
@@ -34,7 +33,7 @@ const Layout = ({ children, setSearchQuery, cartItems }) => {
             display: flex;
             flex-direction: column;
             min-height: 100vh; /* Ensure the layout takes up the full height of the viewport */
-            background-color: rgb(190, 150, 150);
+            background-color: var(--af-cream);
           }
           .layout-container {
             display: flex;

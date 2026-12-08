@@ -49,7 +49,7 @@ const About = () => {
         {`
           .about-container {
             padding: 40px;
-             background-color: rgb(255, 255, 230);
+             background-color: var(--af-card);
             color: #343a40;
             text-align: center;
             border-radius: 59px;
@@ -60,7 +60,7 @@ const About = () => {
 
           .about-heading {
             font-size: 36px;
-            color: #61dafb;
+            color: var(--af-terracotta);
             margin-bottom: 20px;
           }
 

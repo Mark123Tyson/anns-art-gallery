@@ -1,3 +1,20 @@
+/* Artisan Fusion design colours and fonts: change them here to restyle the whole site */
+:root {
+  --af-cream: #FBF6EF;
+  --af-sand: #F1E6D6;
+  --af-terracotta: #B4532A;
+  --af-terracotta-dark: #8E3F1F;
+  --af-green: #2F5D50;
+  --af-green-dark: #234A3F;
+  --af-gold: #C9A24B;
+  --af-ink: #2A2522;
+  --af-muted: #6B5E55;
+  --af-card: #FFFFFF;
+  --af-shadow: 0 8px 24px rgba(42, 37, 34, 0.08);
+  --af-font-heading: 'Playfair Display', Georgia, serif;
+  --af-font-body: 'Inter', 'Segoe UI', Roboto, sans-serif;
+}
+
 html {
   scroll-behavior: smooth;
 }

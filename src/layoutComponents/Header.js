@@ -53,8 +53,9 @@ const Header = ({ setSearchQuery, categories, cartItems }) => {
         <div className="container-fluid d-flex justify-content-between align-items-center">
           {/* Logo Section */}
           <div className="logo-section">
-            <Link className="nav-link text-light ms-3 cat" to="/">
-              <img src="/images/Anne-logo.png" alt="logo" className="logo-img" />
+            <Link className="nav-link text-light ms-3 cat logo-link" to="/">
+              <img src="/images/af-mark.png" alt="Artisan Fusion logo" className="logo-img" />
+              <span className="logo-wordmark">Artisan Fusion</span>
             </Link>
             <span className="logo-tooltip">Go to Home</span>
           </div>
@@ -111,8 +112,9 @@ const Header = ({ setSearchQuery, categories, cartItems }) => {
       {/* CSS for Header styling */}
       <style>{`
         .header {
-          background-color: rgb(0, 150, 200);
+          background-color: var(--af-green);
           color: white;
+          box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
           display: flex;
           align-items: center;
           justify-content: space-between;
@@ -152,10 +154,25 @@ const Header = ({ setSearchQuery, categories, cartItems }) => {
           display: block;
         }
 
+        .logo-link {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+        }
+
         .logo-img {
-          width: 160px;
-          height: 70px;
+          width: 58px;
+          height: 58px;
           border-radius: 50%;
+        }
+
+        .logo-wordmark {
+          font-family: var(--af-font-heading);
+          font-size: 1.5rem;
+          font-weight: 700;
+          color: var(--af-cream);
+          letter-spacing: 0.5px;
+          white-space: nowrap;
         }
 
         .search-section {
@@ -176,8 +193,10 @@ const Header = ({ setSearchQuery, categories, cartItems }) => {
           border: none;
         }
 
-        .form-control:hover {
-          border: 2px rgb(255, 180, 0) solid;
+        .form-control:hover,
+        .form-control:focus {
+          border: 2px var(--af-gold) solid;
+          box-shadow: none;
         }
 
         .favorite-section {
@@ -204,7 +223,7 @@ const Header = ({ setSearchQuery, categories, cartItems }) => {
         }
 
         .dropdown-item:hover {
-          background-color: rgb(200, 200, 190);
+          background-color: var(--af-sand);
         }
 
         .hover:hover {
@@ -229,9 +248,12 @@ const Header = ({ setSearchQuery, categories, cartItems }) => {
           }
 
           .logo-img {
-            width: 130px;
+            width: 50px;
             height: 50px;
-            border-radius: 50%;
+          }
+
+          .logo-wordmark {
+            font-size: 1.25rem;
           }
 
           .search-section {
@@ -260,9 +282,12 @@ const Header = ({ setSearchQuery, categories, cartItems }) => {
           }
 
           .logo-img {
-            width: 140px;
-            height: 70px;
-            border-radius: 50%;
+            width: 52px;
+            height: 52px;
+          }
+
+          .logo-link {
+            justify-content: center;
           }
 
           .search-section {
@@ -283,9 +308,12 @@ const Header = ({ setSearchQuery, categories, cartItems }) => {
             margin-left: -10px;
           }
           .logo-img {
-            width: 90px;
-            height: 50px;
-            border-radius: 50%;
+            width: 46px;
+            height: 46px;
+          }
+
+          .logo-wordmark {
+            display: none;
           }
             .logo-tooltip {display:none;}
           .search-section {

@@ -13,7 +13,7 @@ const Contacts = () => {
         }
 
         .contact-form {
-          background-color: rgb(150, 190, 200);
+          background-color: var(--af-sand);
           padding: 20px;
           border-radius: 15px;
           margin: 20px auto;

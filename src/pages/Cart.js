@@ -287,7 +287,7 @@ const Cart = ({ cartItems, updateQuantity, removeFromCart, clearCart }) => {
           .load-more-btn {
             margin: 20px;
             padding: 10px 20px;
-            background-color: #007bff;
+            background-color: var(--af-terracotta);
             color: white;
             border: none;
             border-radius: 5px;
@@ -295,7 +295,7 @@ const Cart = ({ cartItems, updateQuantity, removeFromCart, clearCart }) => {
           }
 
           .load-more-btn:hover {
-            background-color: #0056b3;
+            background-color: var(--af-terracotta-dark);
           }
 
           @media (max-width: 860px) {
