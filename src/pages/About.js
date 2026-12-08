@@ -34,14 +34,14 @@ const About = () => {
       <h2 className="about-subheading">Meet the Team</h2>
       <div className="team-container">
         <div className="team-member">
-          <img src="anne-picture.jpeg" alt="Mark Tyson" className="team-photo" />
+          <img src="/anne-picture.jpeg" alt="Esther Anne W." className="team-photo" />
           <h3>Esther Anne W.</h3>
           <p>Founder & CEO</p>
         </div>
         <div className="team-member">
-          <img src="mark-tyson.jpeg" alt="Jane Doe" className="team-photo" />
+          <img src="/mark-tyson.jpeg" alt="Mark Tyson W." className="team-photo" />
           <h3>Mark Tyson W.</h3>
-          <p>Creative Director</p>
+          <p>Website Developer</p>
         </div>
       </div>
 
@@ -49,8 +49,10 @@ const About = () => {
         {`
           .about-container {
             padding: 40px;
-             background-color: rgb(255, 255, 230);
-            color: #343a40;
+            background-color: var(--af-card);
+            border: 1px solid var(--af-line);
+            box-shadow: var(--af-shadow);
+            color: var(--af-ink);
             text-align: center;
             border-radius: 59px;
             width: 90vw;
@@ -60,7 +62,7 @@ const About = () => {
 
           .about-heading {
             font-size: 36px;
-            color: #61dafb;
+            color: var(--af-terracotta);
             margin-bottom: 20px;
           }
 

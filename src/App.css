@@ -1,24 +1,63 @@
 /* General styles */
 body {
-  background-color: rgba(235, 230, 230, 0.836);
+  background-color: var(--af-page);
+  color: var(--af-ink);
   margin: 0;
   padding: 0;
-  font-family: 'Open Sans', sans-serif; /* Body font */
+  font-family: var(--af-font-body);
 }
 
-h1, h2, h3 {
-  font-family: 'Playfair Display', serif; /* Header font */
+h1, h2, h3, h4 {
+  font-family: var(--af-font-heading);
+  color: var(--af-ink);
 }
 
 p {
-  font-family: 'Roboto', sans-serif; /* Paragraph font */
+  font-family: var(--af-font-body);
 }
 
 .price {
-  font-size: 18px; 
-  color: green !important; 
-  padding: 5px; 
-  font-family: 'Cinzel', serif; /* Price font */
+  font-size: 18px;
+  color: var(--af-terracotta) !important;
+  padding: 5px;
+  font-family: var(--af-font-body);
+  font-weight: 600;
+}
+
+/* Shared buttons */
+.load-more-btn {
+  border-radius: 999px !important;
+  padding: 12px 28px !important;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.load-more-btn:hover {
+  transform: translateY(-2px);
+}
+
+/* Form fields: white with a clear border so they stand out on any panel */
+.form-control {
+  background-color: #fff;
+  border: 1px solid var(--af-line);
+  border-radius: 10px;
+}
+
+.form-control:focus {
+  border-color: var(--af-green);
+  box-shadow: 0 0 0 3px rgba(47, 93, 80, 0.18);
+}
+
+/* Shown while products load from a server */
+.catalog-loading {
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--af-green);
 }
 
 /* Styles for medium devices (tablets, small desktops) */
@@ -65,11 +104,9 @@ p {
 
   h2 {
     font-size: 18px;
-    font-family: 'Lora', serif; /* Header font for smaller devices */
   }
 
   p {
     font-size: 14px;
-    font-family: 'Roboto', sans-serif; /* Paragraph font for smaller devices */
   }
 }

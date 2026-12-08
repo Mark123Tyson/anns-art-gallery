@@ -53,9 +53,7 @@ const Products = ({ products, toggleCart, cartItems }) => {
           h1 { 
             text-align: center;
             padding: 5px 10px;
-            background-color: rgb(200, 200, 200);
             margin-bottom: 30px;
-            border-radius: 25px;
           }
 
           .products-section {
@@ -76,7 +74,7 @@ const Products = ({ products, toggleCart, cartItems }) => {
 
           .load-more-btn {
             padding: 10px 20px;
-            background-color: #007bff;
+            background-color: var(--af-terracotta);
             color: white;
             border: none;
             border-radius: 5px;
@@ -84,7 +82,7 @@ const Products = ({ products, toggleCart, cartItems }) => {
           }
 
           .load-more-btn:hover {
-            background-color: #0056b3; /* Darker shade on hover */
+            background-color: var(--af-terracotta-dark); /* Darker shade on hover */
           }
 /* Media Queries */
           @media (max-width: 480px) {
@@ -92,7 +90,6 @@ const Products = ({ products, toggleCart, cartItems }) => {
               grid-template-columns: repeat(2, 1fr); /* 2 cards per row for small phones */
               gap: 10px;
             }
-              .products-section{ margin-top:110px;}
           }
 
           @media (min-width: 481px) and (max-width: 768px) {
