@@ -342,8 +342,9 @@ const Header = ({ setSearchQuery, categories = [], cartItems }) => {
           min-width: 240px;
           padding: 8px;
           background-color: #fff;
+          border: 1px solid var(--af-line);
           border-radius: 14px;
-          box-shadow: 0 16px 40px rgba(42, 37, 34, 0.18);
+          box-shadow: 0 16px 40px rgba(42, 37, 34, 0.25);
           display: flex;
           flex-direction: column;
           animation: dropIn 0.15s ease-out;
@@ -512,9 +513,9 @@ const Header = ({ setSearchQuery, categories = [], cartItems }) => {
           z-index: 1002;
           width: min(320px, 85vw);
           background-color: var(--af-cream);
-          box-shadow: 8px 0 30px rgba(0, 0, 0, 0.2);
           transform: translateX(-100%);
-          transition: transform 0.3s ease;
+          visibility: hidden;
+          transition: transform 0.3s ease, visibility 0.3s;
           display: flex;
           flex-direction: column;
           overflow-y: auto;
@@ -522,6 +523,8 @@ const Header = ({ setSearchQuery, categories = [], cartItems }) => {
 
         .side-menu.open {
           transform: translateX(0);
+          visibility: visible;
+          box-shadow: 8px 0 30px rgba(0, 0, 0, 0.2);
         }
 
         .side-menu-head {
@@ -560,7 +563,7 @@ const Header = ({ setSearchQuery, categories = [], cartItems }) => {
 
         .side-link:hover,
         .side-link.active {
-          background-color: var(--af-sand);
+          background-color: #fff;
           color: var(--af-ink);
         }
 

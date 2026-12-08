@@ -20,6 +20,7 @@ const Card = ({ id, image, title, description, price, toggleCart, isInCart, isAv
             background-color: var(--af-card);
             border-radius: 16px;
             overflow: hidden;
+            border: 1px solid var(--af-line);
             box-shadow: var(--af-shadow);
             position: relative;
             text-align: left;
@@ -35,9 +36,10 @@ const Card = ({ id, image, title, description, price, toggleCart, isInCart, isAv
           /* Every photo gets the same square frame so the grid lines up */
           .card-image-wrap {
             position: relative;
-            width: 100%;
+            margin: 8px 8px 0;
             aspect-ratio: 1 / 1;
             overflow: hidden;
+            border-radius: 12px;
             background-color: var(--af-sand);
           }
 
@@ -123,6 +125,11 @@ const Card = ({ id, image, title, description, price, toggleCart, isInCart, isAv
           }
 
           @media (max-width: 480px) {
+            .card-image-wrap {
+              margin: 6px 6px 0;
+              border-radius: 10px;
+            }
+
             .card-body-text {
               padding: 10px;
             }

@@ -1,7 +1,9 @@
 /* Artisan Fusion design colours and fonts: change them here to restyle the whole site */
 :root {
-  --af-cream: #FBF6EF;
-  --af-sand: #F1E6D6;
+  --af-cream: #FBF6EF;          /* light text on green */
+  --af-page: #ECE7E1;           /* page background: neutral warm grey, so white panels stand out */
+  --af-sand: #F1E6D6;           /* hover tints on white */
+  --af-line: #D9CEC2;           /* borders around panels and fields */
   --af-terracotta: #B4532A;
   --af-terracotta-dark: #8E3F1F;
   --af-green: #2F5D50;
@@ -10,7 +12,7 @@
   --af-ink: #2A2522;
   --af-muted: #6B5E55;
   --af-card: #FFFFFF;
-  --af-shadow: 0 8px 24px rgba(42, 37, 34, 0.08);
+  --af-shadow: 0 6px 20px rgba(42, 37, 34, 0.10);
   --af-font-heading: 'Playfair Display', Georgia, serif;
   --af-font-body: 'Inter', 'Segoe UI', Roboto, sans-serif;
   --af-header-h: 72px;

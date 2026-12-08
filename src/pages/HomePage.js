@@ -189,8 +189,31 @@ const HomePage = ({ products, categories = [], setSearchQuery, toggleCart, cartI
             max-width: 1200px;
             margin: 20px auto 10px;
             padding: 40px;
-            background-color: var(--af-sand);
+            background-color: var(--af-green);
             border-radius: 28px;
+            box-shadow: var(--af-shadow);
+          }
+
+          .hero .hero-title {
+            color: #fff;
+          }
+
+          .hero .hero-subtitle {
+            color: rgba(251, 246, 239, 0.85);
+          }
+
+          .hero .hero-eyebrow {
+            color: var(--af-gold);
+          }
+
+          .hero .hero-btn-secondary {
+            color: var(--af-cream);
+            border-color: var(--af-cream);
+          }
+
+          .hero .hero-btn-secondary:hover {
+            background-color: var(--af-cream);
+            color: var(--af-green);
           }
 
           .hero-eyebrow {
@@ -398,6 +421,7 @@ const HomePage = ({ products, categories = [], setSearchQuery, toggleCart, cartI
             margin: 60px auto;
             padding: 30px;
             background-color: var(--af-card);
+            border: 1px solid var(--af-line);
             border-radius: 28px;
             box-shadow: var(--af-shadow);
           }

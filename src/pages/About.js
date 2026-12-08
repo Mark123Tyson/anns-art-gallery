@@ -49,8 +49,10 @@ const About = () => {
         {`
           .about-container {
             padding: 40px;
-             background-color: var(--af-card);
-            color: #343a40;
+            background-color: var(--af-card);
+            border: 1px solid var(--af-line);
+            box-shadow: var(--af-shadow);
+            color: var(--af-ink);
             text-align: center;
             border-radius: 59px;
             width: 90vw;

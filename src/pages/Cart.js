@@ -133,7 +133,8 @@ const Cart = ({ cartItems, updateQuantity, removeFromCart, clearCart }) => {
             background: #fff;
             border-radius: 16px;
             padding: 50px 20px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--af-line);
+            box-shadow: var(--af-shadow);
           }
 
           .cart-empty .fa-shopping-cart {
@@ -163,7 +164,8 @@ const Cart = ({ cartItems, updateQuantity, removeFromCart, clearCart }) => {
             background: #fff;
             border-radius: 16px;
             padding: 14px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--af-line);
+            box-shadow: var(--af-shadow);
           }
 
           .cart-item img {
@@ -229,7 +231,8 @@ const Cart = ({ cartItems, updateQuantity, removeFromCart, clearCart }) => {
             background: #fff;
             border-radius: 16px;
             padding: 20px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--af-line);
+            box-shadow: var(--af-shadow);
             position: sticky;
             top: 110px;
           }

@@ -1,6 +1,6 @@
 /* General styles */
 body {
-  background-color: var(--af-cream);
+  background-color: var(--af-page);
   color: var(--af-ink);
   margin: 0;
   padding: 0;
@@ -35,6 +35,18 @@ p {
 
 .load-more-btn:hover {
   transform: translateY(-2px);
+}
+
+/* Form fields: white with a clear border so they stand out on any panel */
+.form-control {
+  background-color: #fff;
+  border: 1px solid var(--af-line);
+  border-radius: 10px;
+}
+
+.form-control:focus {
+  border-color: var(--af-green);
+  box-shadow: 0 0 0 3px rgba(47, 93, 80, 0.18);
 }
 
 /* Shown while products load from a server */

@@ -94,7 +94,7 @@ const SinglePost = ({ products, toggleCart, cartItems }) => {
               max-width: 800px;
               margin: 20px auto;
               padding: 20px;
-              border: 1px solid #ddd;
+              border: 1px solid var(--af-line);
               border-radius: 8px;
               background-color: var(--af-card);
               text-align: center;
@@ -123,15 +123,15 @@ const SinglePost = ({ products, toggleCart, cartItems }) => {
             .description {
               padding: 10px; /* Added padding */
               margin: 10px 0; /* Added margin for spacing */
-              background-color: var(--af-cream);
-              border-radius: 5px; /* Rounded corners */
+              background-color: var(--af-page);
+              border-radius: 10px;
             }
 
             .similar-products-container {
               width: 90%;
               margin: 40px auto;
               
-              border: 1px solid #ddd;
+              border: 1px solid var(--af-line);
               border-radius: 18px;
               background-color: var(--af-card);
             }

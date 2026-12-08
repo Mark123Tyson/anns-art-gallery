@@ -53,9 +53,7 @@ const Products = ({ products, toggleCart, cartItems }) => {
           h1 { 
             text-align: center;
             padding: 5px 10px;
-            background-color: var(--af-sand);
             margin-bottom: 30px;
-            border-radius: 25px;
           }
 
           .products-section {

@@ -33,7 +33,7 @@ const Layout = ({ children, setSearchQuery, cartItems, categories }) => {
             display: flex;
             flex-direction: column;
             min-height: 100vh; /* Ensure the layout takes up the full height of the viewport */
-            background-color: var(--af-cream);
+            background-color: var(--af-page);
           }
           .layout-container {
             display: flex;
