@@ -133,7 +133,8 @@ const Cart = ({ cartItems, updateQuantity, removeFromCart, clearCart }) => {
             background: #fff;
             border-radius: 16px;
             padding: 50px 20px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--af-line);
+            box-shadow: var(--af-shadow);
           }
 
           .cart-empty .fa-shopping-cart {
@@ -163,7 +164,8 @@ const Cart = ({ cartItems, updateQuantity, removeFromCart, clearCart }) => {
             background: #fff;
             border-radius: 16px;
             padding: 14px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--af-line);
+            box-shadow: var(--af-shadow);
           }
 
           .cart-item img {
@@ -229,7 +231,8 @@ const Cart = ({ cartItems, updateQuantity, removeFromCart, clearCart }) => {
             background: #fff;
             border-radius: 16px;
             padding: 20px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--af-line);
+            box-shadow: var(--af-shadow);
             position: sticky;
             top: 110px;
           }
@@ -287,7 +290,7 @@ const Cart = ({ cartItems, updateQuantity, removeFromCart, clearCart }) => {
           .load-more-btn {
             margin: 20px;
             padding: 10px 20px;
-            background-color: #007bff;
+            background-color: var(--af-terracotta);
             color: white;
             border: none;
             border-radius: 5px;
@@ -295,7 +298,7 @@ const Cart = ({ cartItems, updateQuantity, removeFromCart, clearCart }) => {
           }
 
           .load-more-btn:hover {
-            background-color: #0056b3;
+            background-color: var(--af-terracotta-dark);
           }
 
           @media (max-width: 860px) {
@@ -311,7 +314,6 @@ const Cart = ({ cartItems, updateQuantity, removeFromCart, clearCart }) => {
           @media (max-width: 480px) {
             .cart-page {
               width: 95%;
-              margin-top: 140px;
             }
 
             .cart-item {

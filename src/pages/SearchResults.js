@@ -44,9 +44,7 @@ const SearchResults = ({ searchQuery, products, categories, toggleCart, cartItem
         .search-results {
           text-align: center;
           padding: 5px 10px;
-          background-color: rgb(200, 200, 200);
           margin:20px 30px 40px 30px;
-          border-radius: 25px;
           font-size: 30px;
         }
 
@@ -61,9 +59,6 @@ const SearchResults = ({ searchQuery, products, categories, toggleCart, cartItem
           .product-div {
             grid-template-columns: repeat(2, 1fr); /* 2 products per row */
             gap: 10px;
-          }
-          .search-results-section {
-            padding-top:100px;
           }
         }
 

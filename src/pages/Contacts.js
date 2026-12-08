@@ -13,12 +13,40 @@ const Contacts = () => {
         }
 
         .contact-form {
-          background-color: rgb(150, 190, 200);
-          padding: 20px;
-          border-radius: 15px;
+          background-color: var(--af-card);
+          border: 1px solid var(--af-line);
+          padding: 28px;
+          border-radius: 20px;
           margin: 20px auto;
           width: 70%;
-          box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+          box-shadow: var(--af-shadow);
+          text-align: left;
+        }
+
+        .contact-form h2 {
+          text-align: center;
+          margin-bottom: 18px;
+        }
+
+        .contact-form label {
+          font-weight: 600;
+          font-size: 0.9rem;
+          margin-bottom: 6px;
+          color: var(--af-ink);
+        }
+
+        .contact-form .send {
+          display: block;
+          background-color: var(--af-terracotta);
+          border: none;
+          border-radius: 999px;
+          padding: 12px 28px;
+          font-weight: 600;
+        }
+
+        .contact-form .send:hover,
+        .contact-form .send:focus {
+          background-color: var(--af-terracotta-dark);
         }
 
         .form-group {
@@ -34,7 +62,6 @@ const Contacts = () => {
 
         .contact-area {
           margin-top: 60px;
-          background-color: rgb(255, 255, 250);
           display: flex;
           justify-content: center;
           position: relative;
