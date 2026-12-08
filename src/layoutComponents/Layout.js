@@ -6,7 +6,7 @@ import Header from './Header';
 import Footer from './Footer';
 import categories from '../variables/categories';
 
-const Layout = ({ children, setSearchQuery, favoritedProducts }) => {
+const Layout = ({ children, setSearchQuery, cartItems }) => {
   return (
     <section className="layout-section">
       {/* Large screen header */}
@@ -14,7 +14,7 @@ const Layout = ({ children, setSearchQuery, favoritedProducts }) => {
         <Header 
           setSearchQuery={setSearchQuery} 
           categories={categories} 
-          favoritedProducts={favoritedProducts} 
+          cartItems={cartItems} 
         />
       </div>
 
