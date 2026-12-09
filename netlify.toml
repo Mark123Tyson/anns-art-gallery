@@ -1,0 +1,6 @@
+# This app is hosted on Vercel. Netlify skips every build for it
+# (an ignore command that exits 0 cancels the build), so pushes to
+# GitHub no longer use Netlify build credits. The existing Netlify
+# site stays online with its last deploy.
+[build]
+  ignore = "exit 0"
