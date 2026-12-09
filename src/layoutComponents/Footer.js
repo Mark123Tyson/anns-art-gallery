@@ -156,7 +156,7 @@ const Footer = () => {
         <p>&copy; {new Date().getFullYear()} Artisan Fusion. All Rights Reserved.</p>
 
         <a 
-          href="https://marktyson.netlify.app/"
+          href="https://marktyson.vercel.app/"
           target="_blank" 
           rel="noopener noreferrer"
           style={styles.devLink}
